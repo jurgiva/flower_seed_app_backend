@@ -1,9 +1,10 @@
 # Calculate price per one gram of package size
 def calculate_normalized_price(price: float, package_size_grams: float) -> float:
-     if package_size_grams <= 0:
+    if package_size_grams <= 0:
         raise ValueError("Package size in grams must be greater than zero.")
         
-        return round(price / package_size_grams, 2)
+    return round(price / package_size_grams, 2)
+
 
 # Convert normalized price to price category
 def get_price_category(normalized_price: float) -> str:

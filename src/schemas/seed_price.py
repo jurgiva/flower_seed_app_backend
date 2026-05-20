@@ -43,3 +43,29 @@ class SeedPriceRead(BaseModel): # This schema is used when API returns data back
     price: float # Original price entered by the user
 
     currency: str # Currency like USD, EUR
+
+# These fields are filled after background processing
+    # Calculated by worker, example: normalized_price = price / package_size_grams
+    normalized_price: float | None 
+
+    # This field will be added after worker processing, example values" "budget-friendy", "mid-range", "premium"
+
+    price_category: str | None 
+
+    # Represents current processing lifecycle state,: queued, processing, done, failed, retrying, enqueue_failed
+    status: str | None # 
+
+    # Stores the latest worker/enqueue error for easiear debugging and recovery.
+    error_message: str | None 
+
+    # Number of times Celelry retries this record.
+    retry_count: int 
+
+    # When the record was queued for backgruond processing.
+    queued_at: datetime | None 
+
+    # When processing completed seccssfully
+    processed_at: datetime | None 
+
+# Last time a worker attempted to process this record.
+    last_attempt_at: datetime | None 

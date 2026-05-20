@@ -2,7 +2,13 @@
 from fastapi import FastAPI
 
 # Importing the settings from the config module
-from core.config import settings    
+from core.config import settings  
+from core.logger_config import setup_logging, get_logger
+
+
+setup_logging(settings.log_level)
+logger = get_logger(__name__)
+logger.info("Starting Flower Seed Price App")
 
 # Importing API routes for health checks and seed price operations
 from api.routes.health import router as health_router

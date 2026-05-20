@@ -7,16 +7,56 @@ services:
       # App settings
       APP_NAME: Flower Seed Price App
       DEBUG: "false"
-      LOG_LEVEL: INFO
+      LOG_LEVEL: DEBUG
 
       # FastAPI will use PostgreSQL
       DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/flower_seed_app
+
+      # Redis service name works as hosthame inside Docker Copmose
+      REDIS_URL: redis://redis:6379/0
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     ports:
       # Host:Container
       - "8001:8001"
+  
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    environment:
+      # App settings
+      APP_NAME: Flower Seed Price App
+      DEBUG: "false"
+      LOG_LEVEL: DEBUG
+
+      # FastAPI will use PostgreSQL
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/flower_seed_app
+
+      # Redis service name works as hosthame inside Docker Copmose
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      # Wait until Redis is ready
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      # Host:Container
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
 
   postgres:
     image: postgres:18-alpine
@@ -38,3 +78,4 @@ services:
 
 volumes:
   postgres18_data:
+  redis_data:
