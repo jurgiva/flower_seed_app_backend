@@ -1,16 +1,16 @@
-# Calculate price per one gram of package size
-def calculate_normalized_price(price: float, package_size_grams: float) -> float:
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def calculate_normalized_price(price: Decimal, package_size_grams: Decimal) -> Decimal:
     if package_size_grams <= 0:
         raise ValueError("Package size in grams must be greater than zero.")
-        
-    return round(price / package_size_grams, 2)
+
+    return (price / package_size_grams).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-# Convert normalized price to price category
-def get_price_category(normalized_price: float) -> str:
-    if normalized_price < 1:
+def get_price_category(normalized_price: Decimal) -> str:
+    if normalized_price < Decimal("1.00"):
         return "budget-friendly"
-    elif normalized_price < 3:
+    if normalized_price < Decimal("3.00"):
         return "mid-range"
-    else:
-        return "premium"
+    return "premium"

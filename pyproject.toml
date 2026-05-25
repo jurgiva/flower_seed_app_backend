@@ -18,6 +18,7 @@ select = [
 ]
 ignore = [
     "E203",  # conflicts with black-style formatting
+    "B008"  # FastAPI uses Depends(...) in function defaults for dependency injection
 ]
 
 [tool.ruff.format]
@@ -27,7 +28,7 @@ skip-magic-trailing-comma = false
 
 [tool.pytest.ini_options]
 addopts = "-q"
-testpaths = ["tests"]
+testpaths = ["src/tests"]
 pythonpath = ["src"]
 filterwarnings = [
     "ignore::DeprecationWarning",

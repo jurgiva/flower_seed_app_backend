@@ -12,7 +12,7 @@ services:
       # FastAPI will use PostgreSQL
       DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/flower_seed_app
 
-      # Redis service name works as hosthame inside Docker Copmose
+      # Redis service name works as hostname inside Docker Compose
       REDIS_URL: redis://redis:6379/0
     depends_on:
       postgres:
@@ -22,7 +22,7 @@ services:
     ports:
       # Host:Container
       - "8001:8001"
-  
+
   worker:
     build:
       context: .
@@ -36,7 +36,7 @@ services:
       # FastAPI will use PostgreSQL
       DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/flower_seed_app
 
-      # Redis service name works as hosthame inside Docker Copmose
+      # Redis service name works as hostname inside Docker Compose
       REDIS_URL: redis://redis:6379/0
     depends_on:
       postgres:

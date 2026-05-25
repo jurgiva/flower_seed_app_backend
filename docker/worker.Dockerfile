@@ -1,18 +1,18 @@
 # This Dockerfile is for the worker service that processes the queued records in the database.
 FROM python:3.14-slim
 
-# better container defaults for Python apps
+# Better container defaults for Python apps
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/src
 
- # set the working directory in the container
+ # Set the working directory in the container
 WORKDIR /app
 
-# copy the requirements file into the container
+# Copy the requirements file into the container
 COPY requirements.txt /tmp/requirements.txt
 
-# Install Python packges
+# Install Python packages
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /tmp/requirements.txt
 
