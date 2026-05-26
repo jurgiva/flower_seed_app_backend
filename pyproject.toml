@@ -27,7 +27,7 @@ indent-style = "space"
 skip-magic-trailing-comma = false
 
 [tool.pytest.ini_options]
-addopts = "-q"
+addopts = "-v"
 testpaths = ["src/tests"]
 pythonpath = ["src"]
 filterwarnings = [
