@@ -120,6 +120,13 @@ The application supports the following environment variables:
 | `PUT` | `/seed-prices/{seed_price_id}` | Update a seed price record |
 | `DELETE` | `/seed-prices/{seed_price_id}` | Delete a seed price record |
 
+### Postman Collection
+
+A Postman collection for testing the API is included in
+`postman/flower_seeds_app.postman_collection.json`.
+
+The collection uses the `url` variable with the default value `localhost:8001`.
+
 ### Example Request
 
 Create a flower seed price record:
@@ -216,6 +223,8 @@ pre-commit run --all-files
 ## Project Structure
 
 ```text
+postman/          # Postman collection for testing API endpoints
+└── flower_seeds_app.postman_collection.json
 src/
 ├── api/          # FastAPI application and routes
 ├── core/         # Configuration and logging
